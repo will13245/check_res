@@ -15,9 +15,9 @@
 | 自主功能 | `d84355a` | 受控负载、PromQL 校验、Dashboard 导入、一键启动/停止脚本 | #2 #3 |
 | 测试 | `ea95218` | 32 项测试（指标 9 / 配置 5 / PromQL 6 / Dashboard 9 / 异常恢复 3）+ 实测证据 | #1 #2 #3 |
 | 文档 | `34daee2` | README、`metrics-design.md`、实验报告、异常时间线分析 | #1 #2 #3 |
-| 文档 | 本文所在提交 | 回填 Git/PR 证据与自审记录 | — |
+| 文档 | `5e4df6c` 及后续 | 增加 Git 证据对照表并回填 PR #4 链接 | — |
 
-> 非合并提交数：7 个（不含本文件提交），覆盖基线、核心功能、自主功能、测试、文档五类。
+> 非合并提交数：9 个，覆盖基线、核心功能、自主功能、测试、文档五类（`git log` 可核对）。
 
 ## 2. Issue 记录
 
@@ -29,7 +29,8 @@
 
 ## 3. Pull Request 与自我 Code Review
 
-- PR：`feature/observability-dashboard` → `main`（编号与链接在创建后由维护者在 PR 页回填）
+- PR #4：https://github.com/will13245/check_res/pull/4 （`feature/observability-dashboard` →
+  `main`，自我 Code Review 已以评论形式留痕）
 - 自审检查清单与结论见 PR 描述中的 “Self Review” 段落，摘要如下：
 
 | 检查项 | 结论 |
