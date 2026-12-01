@@ -170,7 +170,7 @@ $env:GRAFANA_PASSWORD = "你的实验密码"
 最近一次结果（`artifacts/tests/pytest.log`）：
 
 ```
-32 passed, 1 warning in 29.50s
+32 passed, 1 warning in 27.83s
 ```
 
 | 测试文件 | 数量 | 覆盖点 |
