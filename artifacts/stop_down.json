@@ -1,0 +1,16 @@
+{
+  "phase": "down",
+  "checked_at": "2026-12-01T20:13:41",
+  "up": [
+    "0"
+  ],
+  "request_rate": [],
+  "alerts": [
+    {
+      "name": "AppDown",
+      "state": "firing",
+      "activeAt": "2026-12-01T12:10:57.872686549Z",
+      "value": "0e+00"
+    }
+  ]
+}

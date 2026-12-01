@@ -1,0 +1,145 @@
+{
+  "generated_at": "2026-12-01T20:09:20",
+  "queries": [
+    {
+      "name": "服务状态 up",
+      "promql": "up{job=\"demo-app\"}",
+      "unit": "无量纲（1=UP，0=DOWN）",
+      "window": "即时值",
+      "question": "应用现在是否可被抓取？",
+      "ok": true,
+      "series_count": 1,
+      "values": [
+        {
+          "labels": {
+            "__name__": "up",
+            "instance": "127.0.0.1:8000",
+            "job": "demo-app"
+          },
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "name": "总请求速率",
+      "promql": "sum(rate(http_requests_total{job=\"demo-app\"}[1m]))",
+      "unit": "次/秒",
+      "window": "1m",
+      "question": "整体流量多大？",
+      "ok": true,
+      "series_count": 1,
+      "values": [
+        {
+          "labels": {},
+          "value": "1.4607407407407405"
+        }
+      ]
+    },
+    {
+      "name": "分路由请求速率",
+      "promql": "sum by (route) (rate(http_requests_total{job=\"demo-app\"}[1m]))",
+      "unit": "次/秒",
+      "window": "1m",
+      "question": "流量集中在哪个接口？",
+      "ok": true,
+      "series_count": 3,
+      "values": [
+        {
+          "labels": {
+            "route": "/healthz"
+          },
+          "value": "0"
+        },
+        {
+          "labels": {
+            "route": "/api/items"
+          },
+          "value": "1.0956444444444444"
+        },
+        {
+          "labels": {
+            "route": "/api/items/{item_id}"
+          },
+          "value": "0.3652148148148148"
+        }
+      ]
+    },
+    {
+      "name": "5xx 错误率",
+      "promql": "sum(rate(http_requests_total{job=\"demo-app\",status=~\"5..\"}[2m])) / clamp_min(sum(rate(http_requests_total{job=\"demo-app\"}[2m])), 0.001)",
+      "unit": "比例（0-1）",
+      "window": "2m",
+      "question": "错误占比是否超标？",
+      "ok": true,
+      "series_count": 0,
+      "values": []
+    },
+    {
+      "name": "p95 延迟",
+      "promql": "histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{job=\"demo-app\"}[5m])))",
+      "unit": "秒",
+      "window": "5m",
+      "question": "慢请求有多慢？",
+      "ok": true,
+      "series_count": 1,
+      "values": [
+        {
+          "labels": {},
+          "value": "0.007499999999999995"
+        }
+      ]
+    },
+    {
+      "name": "p50 延迟",
+      "promql": "histogram_quantile(0.50, sum by (le) (rate(http_request_duration_seconds_bucket{job=\"demo-app\"}[5m])))",
+      "unit": "秒",
+      "window": "5m",
+      "question": "典型请求耗时多少？",
+      "ok": true,
+      "series_count": 1,
+      "values": [
+        {
+          "labels": {},
+          "value": "0.002777777777777778"
+        }
+      ]
+    },
+    {
+      "name": "进程 CPU",
+      "promql": "rate(process_cpu_seconds_total{job=\"demo-app\"}[1m])",
+      "unit": "CPU 秒/秒（≈核数当量）",
+      "window": "1m",
+      "question": "进程消耗了多少 CPU？",
+      "ok": true,
+      "series_count": 1,
+      "values": [
+        {
+          "labels": {
+            "instance": "127.0.0.1:8000",
+            "job": "demo-app"
+          },
+          "value": "0.0019886363636363634"
+        }
+      ]
+    },
+    {
+      "name": "进程内存",
+      "promql": "process_resident_memory_bytes{job=\"demo-app\"}",
+      "unit": "字节",
+      "window": "即时值",
+      "question": "进程常驻内存多大？",
+      "ok": true,
+      "series_count": 1,
+      "values": [
+        {
+          "labels": {
+            "__name__": "process_resident_memory_bytes",
+            "instance": "127.0.0.1:8000",
+            "job": "demo-app"
+          },
+          "value": "53780480"
+        }
+      ]
+    }
+  ]
+}

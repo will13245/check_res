@@ -1,0 +1,22 @@
+{
+  "checked_at": "2026-12-01T20:46:58",
+  "datasource": {
+    "name": "Prometheus",
+    "url": "http://127.0.0.1:9090",
+    "uid": "prometheus"
+  },
+  "datasource_health_status": 200,
+  "dashboard_uid": "demo-app-observability",
+  "dashboard_version": 1,
+  "panel_count": 8,
+  "panel_titles": [
+    "服务状态（1=UP 0=DOWN）",
+    "请求速率（次/秒，按模板路由）",
+    "错误率（5xx 占比，1m 窗口）",
+    "延迟分位数 p50 / p95（秒）",
+    "状态码分布（次/秒）",
+    "进程 CPU（每秒消耗 CPU 秒 ≈ 核数当量）",
+    "进程常驻内存（字节）",
+    "并发处理中请求（按方法）"
+  ]
+}
