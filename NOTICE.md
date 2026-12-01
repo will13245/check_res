@@ -27,7 +27,7 @@
 | httpx | 0.28.1 | FastAPI TestClient 依赖 | BSD-3-Clause |
 | pytest | 8.x | 测试框架 | MIT |
 
-完整锁定见 `requirements.txt`。
+直接依赖见 `requirements.txt`，完整依赖树锁定见 `requirements.lock.txt`（pip freeze 生成）。
 
 ## 本人原创内容
 
