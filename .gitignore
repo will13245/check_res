@@ -1,0 +1,17 @@
+# 虚拟环境与缓存
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# 本地二进制与运行时目录（体积大，按 README 自行下载）
+tools/
+.run/
+
+# Prometheus / Grafana 运行时数据
+prometheus/data/
+grafana/data/
+
+# 敏感配置
+.env
+*.local.env
