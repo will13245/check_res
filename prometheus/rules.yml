@@ -1,0 +1,41 @@
+groups:
+  - name: demo-app-alerts
+    rules:
+      # 阈值来源：服务停止时 up 立即为 0，用 for: 1m 过滤短抖动
+      - alert: AppDown
+        expr: up{job="demo-app"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "演示应用不可达"
+          description: "up{job=\"demo-app\"} 已持续 1 分钟为 0，应用可能已停止。"
+
+      # 阈值来源：正常基线错误率为 0，20% 已明显偏离
+      - alert: HighErrorRate
+        expr: |
+          (
+            sum(rate(http_requests_total{job="demo-app",status=~"5.."}[2m]))
+            /
+            clamp_min(sum(rate(http_requests_total{job="demo-app"}[2m])), 0.001)
+          ) > 0.2
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "5xx 错误率超过 20%"
+          description: "2 分钟窗口内 5xx 占比超过 0.2，已持续 1 分钟。"
+
+      # 阈值来源：正常 p95 < 100ms，500ms 对应人工注入的受控延迟
+      - alert: HighP95Latency
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum by (le) (rate(http_request_duration_seconds_bucket{job="demo-app"}[2m]))
+          ) > 0.5
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "p95 延迟超过 500ms"
+          description: "2 分钟窗口 p95 超过 0.5 秒，检查是否注入了延迟。"

@@ -1,0 +1,57 @@
+[
+  {
+    "label": "baseline",
+    "path": "/api/items",
+    "count": 60,
+    "concurrency": 6,
+    "elapsed_s": 0.077,
+    "status_counts": {
+      "200": 60
+    },
+    "started_at": "2026-12-01T20:08:58"
+  },
+  {
+    "label": "detail",
+    "path": "/api/items/1",
+    "count": 20,
+    "concurrency": 4,
+    "elapsed_s": 0.03,
+    "status_counts": {
+      "200": 20
+    },
+    "started_at": "2026-12-01T20:08:59"
+  },
+  {
+    "label": "delay300",
+    "path": "/api/slow?delay_ms=300",
+    "count": 20,
+    "concurrency": 4,
+    "elapsed_s": 1.554,
+    "status_counts": {
+      "200": 20
+    },
+    "started_at": "2026-12-01T20:10:11"
+  },
+  {
+    "label": "errors",
+    "path": "/api/error",
+    "count": 12,
+    "concurrency": 3,
+    "elapsed_s": 0.026,
+    "status_counts": {
+      "500": 12
+    },
+    "started_at": "2026-12-01T20:10:30"
+  },
+  {
+    "label": "after-restart",
+    "path": "/api/items",
+    "count": 40,
+    "concurrency": 4,
+    "elapsed_s": 0.055,
+    "status_counts": {
+      "200": 40
+    },
+    "started_at": "2026-12-01T20:14:55"
+  }
+]
